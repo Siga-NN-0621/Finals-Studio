@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!--STUDIO_META-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>
+:root{--page:#f5f6f2;--paper:#fff;--ink:#112f37;--teal:#006c60;--soft:#e2f2eb;--line:#dce4df;--dim:#52676d;--rust:#9b4a2d;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 "Aptos","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:10px}
+button,a,select,summary{cursor:pointer;touch-action:manipulation}
+button,select,a{transition:background .15s ease,color .15s ease}
+button{background:transparent;padding:7px 11px;min-height:39px}
+button:hover,button[aria-pressed=true],a:hover{background:var(--soft);color:var(--teal)}
+button[disabled]{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid #dd8338;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,2.7vw,42px);line-height:1.28;letter-spacing:-.03em}
+h2{line-height:1.38;font-size:23px}
+h3{font-size:18px}
+small,.muted{color:var(--dim);font-size:14px}
+a{color:var(--teal);font-size:14px;text-decoration:none;border-bottom:1px solid #98bcb5}
+[hidden]{display:none!important}
+svg{width:21px;height:21px;display:block;flex:0 0 auto}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.shell{width:min(1460px,93.5vw);margin:0 auto}
+.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.top{min-height:68px;padding:10px 0}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.4px;gap:9px}
+.brand svg{width:32px;height:32px;color:var(--teal)}
+.brand small{font-weight:400;margin-left:9px;padding-left:17px;border-left:1px solid var(--line)}
+#pick{background:var(--page);padding:7px 12px;max-width:50vw;font-weight:600;font-size:15px}
+.hero{padding:26px 0 22px;gap:15px}
+#summary{margin-top:7px}
+#editions,.tabs{gap:3px;padding:4px;border-radius:13px;background:#e7ebe7}
+#editions button,.tabs button{font-size:15px;font-weight:600;padding:7px 18px}
+#editions [aria-pressed=true],.tabs [aria-pressed=true]{background:var(--paper);color:var(--teal);box-shadow:0 1px 4px #0b353313}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,27.5%);gap:22px;align-items:start}
+.grid>*,.entry,.chapName{min-width:0;overflow-wrap:anywhere}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px}
+#theatre{background:#081923;color:#f9fcfb;border-radius:19px;overflow:hidden;box-shadow:0 13px 36px #12353212}
+#theatre:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#020b12;border-radius:0}
+#theatre:fullscreen canvas{max-width:calc((100vh - 68px)*16/9);max-height:calc(100vh - 68px)}
+#theatre:fullscreen .controls{max-width:1440px}
+#theatre.expanded{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:10;border-radius:0}
+#theatre.expanded canvas{max-width:calc((100dvh - 72px)*16/9)}
+canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;cursor:pointer;touch-action:manipulation}
+.controls{padding:10px 16px;gap:8px;flex-wrap:nowrap;width:100%;font-size:14px}
+.controls button{display:grid;place-items:center;min-width:37px;padding:8px;color:white}
+.controls button:hover{background:#21414b}
+.controls #play{background:#8bf8d5;color:#062a32;width:42px;height:42px;border-radius:50%}
+#scrub{min-width:48px;flex:1;accent-color:#77e9ce;background:none;cursor:pointer}
+#clock{white-space:nowrap;font-variant-numeric:tabular-nums}
+#speed{background:#183341;color:#fff;padding:5px 4px;max-width:78px}
+#soundNote{font-size:13px;color:var(--dim);margin-left:auto}
+#actions{margin:12px 4px 20px;gap:16px}
+#current{font-weight:700;font-size:18px}
+#nav{padding:20px;position:sticky;top:12px;grid-column:2;grid-row:1/span 2;max-height:calc(100vh - 27px);display:flex;flex-direction:column}
+#nav h2{font-size:20px}
+#search{background:var(--page);padding:11px 13px;width:100%;margin:16px 0 10px;font-size:15px}
+#chapters{overflow:auto;scrollbar-width:thin;padding:4px;min-height:56px;max-height:65vh}
+.entry{display:block;width:100%;text-align:left;border-radius:13px;padding:14px 12px;margin:1px 0 7px}
+.entry[aria-current=true]{background:var(--soft);color:var(--teal)}
+.eyebrow{color:var(--dim);font-size:13px;letter-spacing:.02em}
+.chapName{display:block;font-weight:650;font-size:16px;line-height:1.45;margin:4px 0}
+.tags{font-size:13px;color:var(--dim);display:block;line-height:1.65}
+#resources{padding-top:15px;border-top:1px solid var(--line);margin-top:12px;gap:16px}
+#study{padding:22px 25px;grid-column:1}
+#study .tabs{background:var(--page);width:max-content;max-width:100%}
+#body{padding-top:19px;max-width:80ch}
+#body p{margin:7px 0;white-space:pre-wrap}
+#body .cue{color:var(--teal);font-size:14px;font-weight:650}
+#body .claim{font-size:18px;font-weight:600;margin:9px 0 12px}
+#body .mistake{color:var(--rust);margin-top:14px}
+#body details{border-top:1px solid var(--line);padding:13px 0}
+#body summary{font-size:17px;font-weight:650}
+#body summary::marker{color:var(--teal)}
+#body .source{font-size:13px;color:var(--dim);line-height:1.66;margin-top:12px}
+#steps{margin:12px 0 0;gap:6px}
+#steps button,.pill{font-size:14px;color:var(--teal);background:var(--soft)}
+#steps button[aria-pressed=true],.primary{font-size:15px;background:var(--teal);color:#fff}
+.primary:hover{background:#075549;color:white}
+#quiz{padding:6px 0}
+#quiz .options{display:grid;gap:7px;padding:8px 0 15px}
+#quiz .options button{text-align:left;border:1px solid var(--line)}
+#quiz .response{border-left:3px solid var(--teal);padding-left:17px;margin:17px 0}
+#quiz .response p{margin:9px 0}
+#quiz input{background:var(--page)}
+#help{width:min(540px,94%);border:1px solid var(--line);border-radius:21px;color:var(--ink);padding:26px;max-height:85vh;overflow:auto}
+#help::backdrop{background:#091d27a8}
+#help p{margin-top:12px}
+#help form{margin-top:21px}
+#shortLine{display:none}#issue{color:var(--rust);margin:6px 0;font-size:14px}
+#resume{color:var(--teal);font-size:14px;background:var(--soft)}
+footer{margin:26px 0 34px;font-size:13px;color:var(--dim)}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}#nav{grid-column:1;grid-row:auto;position:static;max-height:none}#chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:300px}#study{grid-row:2}#nav{grid-row:3}.shell{max-width:900px}.grid{gap:12px}#actions{margin-bottom:7px}.top{min-height:58px}}
+@media(max-width:620px){#shortLine{display:block;padding:11px 2px 3px;font-weight:600;font-size:16px;line-height:1.55}body{font-size:15px}.shell{width:94%}.brand{font-size:17px}.brand svg{width:25px;height:25px}.brand small{display:none}.top{gap:6px;padding:7px 0}#pick{max-width:44vw;font-size:13px}#tips{padding:6px;font-size:14px}.hero{padding:17px 1px 14px;gap:10px}.hero>div:first-child{width:100%}#summary{font-size:13px}#theatre{border-radius:13px}.panel{border-radius:14px}.controls{padding:7px 8px;gap:3px;font-size:12px}.controls #play{width:34px;height:34px}.controls button{min-width:28px;min-height:30px;padding:5px}.controls svg{width:17px;height:17px}#clock{font-size:11px}#speed{font-size:11px;padding:4px 0;max-width:55px}#scrub{margin:0 2px;min-width:30px}#current{font-size:16px}#study,#nav{padding:15px}#actions{gap:7px;margin:10px 1px 2px}#soundNote{font-size:12px}.tabs button,#editions button{font-size:14px;padding:5px 11px}#chapters{display:block}#body{padding-top:14px}#body .claim{font-size:16px}#steps button{font-size:13px;padding:6px 8px}#body h2{font-size:20px}#body .source{font-size:12px}#moveNav{display:block!important;font-size:14px;color:var(--teal)}#resume{padding:5px 7px;font-size:12px}}
+@media(max-width:400px){#clock .total{display:none}.controls button{min-width:26px}#tips{font-size:12px}#pick{max-width:37vw}.brand{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="shell top flex between">
+  <div class="brand flex"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 25 13 6M12 25 22 6"/><path stroke="#ce7942" d="M21 25 29 10"/></svg>Finals Studio<small>期末复习室</small></div>
+  <div class="flex"><select aria-label="切换课程" id="pick" hidden></select><button id="tips">使用说明</button></div>
+</div></header>
+<main class="shell">
+  <div class="hero flex between"><div><h1 id="title"></h1><p id="summary" class="muted"></p></div>
+    <div class="flex"><button id="resume" hidden>接着看</button><div class="flex" id="editions" role="group" aria-label="动画版本"><button id="lesson" aria-pressed="true">章节讲解</button><button id="ambient" aria-pressed="false">氛围动画</button></div>
+    <button id="moveNav" style="display:none">章节目录</button></div>
+  </div>
+  <div class="grid">
+    <section id="watch" aria-label="动画播放器">
+      <div id="theatre">
+        <canvas width="1600" height="900" id="film" aria-label="复习动画，点击播放或暂停">请使用支持 Canvas 的浏览器，文字要点见下方。</canvas>
+        <div class="controls flex">
+          <button id="play" aria-label="播放"></button><button id="prev" aria-label="上一知识点"></button>
+          <button id="next" aria-label="下一知识点"></button>
+          <input id="scrub" aria-label="播放进度" type="range" min="0" max="100" step="1" value="0">
+          <span id="clock"><span id="elapsed">0:00</span><span class="total" id="total"></span></span>
+          <select id="speed" aria-label="播放速度"><option value=".75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+          <button id="mute" aria-label="静音"></button><button id="full" aria-label="全屏"></button>
+        </div>
+      </div>
+      <p id="shortLine"></p>
+      <p id="issue" role="status" hidden></p>
+      <div id="actions" class="flex"><h2 id="current"></h2><a id="movie" hidden>打开 MP4</a><small id="soundNote"></small></div>
+    </section>
+    <aside id="nav" class="panel">
+      <div class="flex between"><h2>章节目录</h2><small id="count"></small></div>
+      <input type="search" id="search" placeholder="搜章节、要点或题目" aria-label="搜索全部课程" autocomplete="off">
+      <div id="chapters"></div>
+      <div id="resources" class="flex" hidden></div>
+    </aside>
+    <section id="study" class="panel">
+      <div class="flex between"><div class="flex tabs" role="group" aria-label="学习方式">
+        <button id="note" aria-pressed="true">本节笔记</button>
+        <button id="outline" aria-pressed="false">全章要点</button>
+        <button id="test" aria-pressed="false">自测</button></div><small id="score"></small></div>
+      <div id="body"></div>
+    </section>
+  </div>
+  <footer class="flex between"><span>离线复习　学习进度仅保存在本机浏览器</span><span id="revision"></span></footer>
+</main>
+<dialog id="help">
+  <h2>怎样使用复习室</h2>
+  <p>在章节目录里搜索知识点。点击结果可跳到对应画面。用“全章要点”回查细节，用“自测”先答题再核对。答错的题标为“再练”，下次可以集中复习。</p>
+  <p>点画面或按空格播放和暂停。左右方向键切换知识点。全屏更适合横过手机观看。每章结束会停下，便于先做回忆练习。</p>
+  <p>需要直接用浏览器打开 HTML。文件预览器可能禁用脚本或声音。若本地存储不可用，标记只在当前页面保留。</p>
+  <p id="scope"></p><p id="limitations"></p>
+  <form method="dialog"><button class="primary" value="ok">知道了</button></form>
+</dialog>
+<script type="application/json" id="course-data">@@DATA@@</script>
+<script>@@MOTION@@</script>
+<script>@@PLAYER@@</script>
+</body></html>
