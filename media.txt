@@ -1,0 +1,6 @@
+-r requirements.txt
+numpy>=1.26,<4
+scipy>=1.11,<2
+imageio-ffmpeg>=0.5,<1
+playwright>=1.48,<2
+av>=13,<25
