@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="PANG SHIJIA">
+<meta name="creator" content="PANG SHIJIA">
+<meta name="last-modified-by" content="PANG SHIJIA">
+<meta name="created" content="2026-12-28T15:58:54Z">
+<meta name="modified" content="2026-12-28T15:58:54Z">
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>雾港渡运学 · Finals Studio</title>
+<style>
+:root{--page:#f5f6f2;--paper:#fff;--ink:#112f37;--teal:#006c60;--soft:#e2f2eb;--line:#dce4df;--dim:#52676d;--rust:#9b4a2d;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 "Aptos","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:10px}
+button,a,select,summary{cursor:pointer;touch-action:manipulation}
+button,select,a{transition:background .15s ease,color .15s ease}
+button{background:transparent;padding:7px 11px;min-height:39px}
+button:hover,button[aria-pressed=true],a:hover{background:var(--soft);color:var(--teal)}
+button[disabled]{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid #dd8338;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,2.7vw,42px);line-height:1.28;letter-spacing:-.03em}
+h2{line-height:1.38;font-size:23px}
+h3{font-size:18px}
+small,.muted{color:var(--dim);font-size:14px}
+a{color:var(--teal);font-size:14px;text-decoration:none;border-bottom:1px solid #98bcb5}
+[hidden]{display:none!important}
+svg{width:21px;height:21px;display:block;flex:0 0 auto}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.shell{width:min(1460px,93.5vw);margin:0 auto}
+.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.top{min-height:68px;padding:10px 0}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.4px;gap:9px}
+.brand svg{width:32px;height:32px;color:var(--teal)}
+.brand small{font-weight:400;margin-left:9px;padding-left:17px;border-left:1px solid var(--line)}
+#pick{background:var(--page);padding:7px 12px;max-width:50vw;font-weight:600;font-size:15px}
+.hero{padding:26px 0 22px;gap:15px}
+#summary{margin-top:7px}
+#editions,.tabs{gap:3px;padding:4px;border-radius:13px;background:#e7ebe7}
+#editions button,.tabs button{font-size:15px;font-weight:600;padding:7px 18px}
+#editions [aria-pressed=true],.tabs [aria-pressed=true]{background:var(--paper);color:var(--teal);box-shadow:0 1px 4px #0b353313}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,27.5%);gap:22px;align-items:start}
+.grid>*,.entry,.chapName{min-width:0;overflow-wrap:anywhere}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px}
+#theatre{background:#081923;color:#f9fcfb;border-radius:19px;overflow:hidden;box-shadow:0 13px 36px #12353212}
+#theatre:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#020b12;border-radius:0}
+#theatre:fullscreen canvas{max-width:calc((100vh - 68px)*16/9);max-height:calc(100vh - 68px)}
+#theatre:fullscreen .controls{max-width:1440px}
+#theatre.expanded{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:10;border-radius:0}
+#theatre.expanded canvas{max-width:calc((100dvh - 72px)*16/9)}
+canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;cursor:pointer;touch-action:manipulation}
+.controls{padding:10px 16px;gap:8px;flex-wrap:nowrap;width:100%;font-size:14px}
+.controls button{display:grid;place-items:center;min-width:37px;padding:8px;color:white}
+.controls button:hover{background:#21414b}
+.controls #play{background:#8bf8d5;color:#062a32;width:42px;height:42px;border-radius:50%}
+#scrub{min-width:48px;flex:1;accent-color:#77e9ce;background:none;cursor:pointer}
+#clock{white-space:nowrap;font-variant-numeric:tabular-nums}
+#speed{background:#183341;color:#fff;padding:5px 4px;max-width:78px}
+#soundNote{font-size:13px;color:var(--dim);margin-left:auto}
+#actions{margin:12px 4px 20px;gap:16px}
+#current{font-weight:700;font-size:18px}
+#nav{padding:20px;position:sticky;top:12px;grid-column:2;grid-row:1/span 2;max-height:calc(100vh - 27px);display:flex;flex-direction:column}
+#nav h2{font-size:20px}
+#search{background:var(--page);padding:11px 13px;width:100%;margin:16px 0 10px;font-size:15px}
+#chapters{overflow:auto;scrollbar-width:thin;padding:4px;min-height:56px;max-height:65vh}
+.entry{display:block;width:100%;text-align:left;border-radius:13px;padding:14px 12px;margin:1px 0 7px}
+.entry[aria-current=true]{background:var(--soft);color:var(--teal)}
+.eyebrow{color:var(--dim);font-size:13px;letter-spacing:.02em}
+.chapName{display:block;font-weight:650;font-size:16px;line-height:1.45;margin:4px 0}
+.tags{font-size:13px;color:var(--dim);display:block;line-height:1.65}
+#resources{padding-top:15px;border-top:1px solid var(--line);margin-top:12px;gap:16px}
+#study{padding:22px 25px;grid-column:1}
+#study .tabs{background:var(--page);width:max-content;max-width:100%}
+#body{padding-top:19px;max-width:80ch}
+#body p{margin:7px 0;white-space:pre-wrap}
+#body .cue{color:var(--teal);font-size:14px;font-weight:650}
+#body .claim{font-size:18px;font-weight:600;margin:9px 0 12px}
+#body .mistake{color:var(--rust);margin-top:14px}
+#body details{border-top:1px solid var(--line);padding:13px 0}
+#body summary{font-size:17px;font-weight:650}
+#body summary::marker{color:var(--teal)}
+#body .source{font-size:13px;color:var(--dim);line-height:1.66;margin-top:12px}
+#steps{margin:12px 0 0;gap:6px}
+#steps button,.pill{font-size:14px;color:var(--teal);background:var(--soft)}
+#steps button[aria-pressed=true],.primary{font-size:15px;background:var(--teal);color:#fff}
+.primary:hover{background:#075549;color:white}
+#quiz{padding:6px 0}
+#quiz .options{display:grid;gap:7px;padding:8px 0 15px}
+#quiz .options button{text-align:left;border:1px solid var(--line)}
+#quiz .response{border-left:3px solid var(--teal);padding-left:17px;margin:17px 0}
+#quiz .response p{margin:9px 0}
+#quiz input{background:var(--page)}
+#help{width:min(540px,94%);border:1px solid var(--line);border-radius:21px;color:var(--ink);padding:26px;max-height:85vh;overflow:auto}
+#help::backdrop{background:#091d27a8}
+#help p{margin-top:12px}
+#help form{margin-top:21px}
+#shortLine{display:none}#issue{color:var(--rust);margin:6px 0;font-size:14px}
+#resume{color:var(--teal);font-size:14px;background:var(--soft)}
+footer{margin:26px 0 34px;font-size:13px;color:var(--dim)}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}#nav{grid-column:1;grid-row:auto;position:static;max-height:none}#chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:300px}#study{grid-row:2}#nav{grid-row:3}.shell{max-width:900px}.grid{gap:12px}#actions{margin-bottom:7px}.top{min-height:58px}}
+@media(max-width:620px){#shortLine{display:block;padding:11px 2px 3px;font-weight:600;font-size:16px;line-height:1.55}body{font-size:15px}.shell{width:94%}.brand{font-size:17px}.brand svg{width:25px;height:25px}.brand small{display:none}.top{gap:6px;padding:7px 0}#pick{max-width:44vw;font-size:13px}#tips{padding:6px;font-size:14px}.hero{padding:17px 1px 14px;gap:10px}.hero>div:first-child{width:100%}#summary{font-size:13px}#theatre{border-radius:13px}.panel{border-radius:14px}.controls{padding:7px 8px;gap:3px;font-size:12px}.controls #play{width:34px;height:34px}.controls button{min-width:28px;min-height:30px;padding:5px}.controls svg{width:17px;height:17px}#clock{font-size:11px}#speed{font-size:11px;padding:4px 0;max-width:55px}#scrub{margin:0 2px;min-width:30px}#current{font-size:16px}#study,#nav{padding:15px}#actions{gap:7px;margin:10px 1px 2px}#soundNote{font-size:12px}.tabs button,#editions button{font-size:14px;padding:5px 11px}#chapters{display:block}#body{padding-top:14px}#body .claim{font-size:16px}#steps button{font-size:13px;padding:6px 8px}#body h2{font-size:20px}#body .source{font-size:12px}#moveNav{display:block!important;font-size:14px;color:var(--teal)}#resume{padding:5px 7px;font-size:12px}}
+@media(max-width:400px){#clock .total{display:none}.controls button{min-width:26px}#tips{font-size:12px}#pick{max-width:37vw}.brand{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="shell top flex between">
+  <div class="brand flex"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 25 13 6M12 25 22 6"/><path stroke="#ce7942" d="M21 25 29 10"/></svg>Finals Studio<small>期末复习室</small></div>
+  <div class="flex"><select aria-label="切换课程" id="pick" hidden></select><button id="tips">使用说明</button></div>
+</div></header>
+<main class="shell">
+  <div class="hero flex between"><div><h1 id="title"></h1><p id="summary" class="muted"></p></div>
+    <div class="flex"><button id="resume" hidden>接着看</button><div class="flex" id="editions" role="group" aria-label="动画版本"><button id="lesson" aria-pressed="true">章节讲解</button><button id="ambient" aria-pressed="false">氛围动画</button></div>
+    <button id="moveNav" style="display:none">章节目录</button></div>
+  </div>
+  <div class="grid">
+    <section id="watch" aria-label="动画播放器">
+      <div id="theatre">
+        <canvas width="1600" height="900" id="film" aria-label="复习动画，点击播放或暂停">请使用支持 Canvas 的浏览器，文字要点见下方。</canvas>
+        <div class="controls flex">
+          <button id="play" aria-label="播放"></button><button id="prev" aria-label="上一知识点"></button>
+          <button id="next" aria-label="下一知识点"></button>
+          <input id="scrub" aria-label="播放进度" type="range" min="0" max="100" step="1" value="0">
+          <span id="clock"><span id="elapsed">0:00</span><span class="total" id="total"></span></span>
+          <select id="speed" aria-label="播放速度"><option value=".75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+          <button id="mute" aria-label="静音"></button><button id="full" aria-label="全屏"></button>
+        </div>
+      </div>
+      <p id="shortLine"></p>
+      <p id="issue" role="status" hidden></p>
+      <div id="actions" class="flex"><h2 id="current"></h2><a id="movie" hidden>打开 MP4</a><small id="soundNote"></small></div>
+    </section>
+    <aside id="nav" class="panel">
+      <div class="flex between"><h2>章节目录</h2><small id="count"></small></div>
+      <input type="search" id="search" placeholder="搜章节、要点或题目" aria-label="搜索全部课程" autocomplete="off">
+      <div id="chapters"></div>
+      <div id="resources" class="flex" hidden></div>
+    </aside>
+    <section id="study" class="panel">
+      <div class="flex between"><div class="flex tabs" role="group" aria-label="学习方式">
+        <button id="note" aria-pressed="true">本节笔记</button>
+        <button id="outline" aria-pressed="false">全章要点</button>
+        <button id="test" aria-pressed="false">自测</button></div><small id="score"></small></div>
+      <div id="body"></div>
+    </section>
+  </div>
+  <footer class="flex between"><span>离线复习　学习进度仅保存在本机浏览器</span><span id="revision"></span></footer>
+</main>
+<dialog id="help">
+  <h2>怎样使用复习室</h2>
+  <p>在章节目录里搜索知识点。点击结果可跳到对应画面。用“全章要点”回查细节，用“自测”先答题再核对。答错的题标为“再练”，下次可以集中复习。</p>
+  <p>点画面或按空格播放和暂停。左右方向键切换知识点。全屏更适合横过手机观看。每章结束会停下，便于先做回忆练习。</p>
+  <p>需要直接用浏览器打开 HTML。文件预览器可能禁用脚本或声音。若本地存储不可用，标记只在当前页面保留。</p>
+  <p id="scope"></p><p id="limitations"></p>
+  <form method="dialog"><button class="primary" value="ok">知道了</button></form>
+</dialog>
+<script type="application/json" id="course-data">{"uid":"d41258545110d5b4483e","version":"1.0.0","initial":"lesson","fixed":false,"courses":[{"title":"雾港渡运学","policy":"已确认题型　简答题、论述题","note":"三章均在范围内。以下练习全部为编写示范，雾港、数据和规则均为虚构。","issues":[],"chapters":[{"order":1,"title":"船开走了，谁还在码头上","focus":"每轮先到人，再开船。算清本轮能走几人，才能知道下轮从哪里开始。","time":{"lesson":{"fps":30,"frames":872,"cues":[{"start":0,"land":150,"end":288,"origin":"reading"},{"start":288,"land":449,"end":597,"origin":"reading"},{"start":597,"land":740,"end":872,"origin":"reading"}],"hits":[]},"ambient":{"fps":30,"frames":495,"cues":[{"start":0,"land":86,"end":165,"origin":"reading"},{"start":165,"land":251,"end":330,"origin":"reading"},{"start":330,"land":416,"end":495,"origin":"reading"}],"hits":[]}},"points":[{"id":"p01","title":"谁能登上这班船","level":"重点","core":"本轮登船人数取等待总人数和可用座位数中较小的值。","detail":["先合并上轮留下的人和新到的人，再与座位数比较。","有 6 人在等，又来 8 人，合计 14 人。10 座的船只能接走 10 人。"],"trap":"别只数新到者，上一轮没走的人也要排进来。","prompt":"站台原有 6 人，新到 8 人，船有 10 座。几人登船？","caption":"十四个人等十个座位，四人要再等一轮。","visual":{"kind":"stage","actors":[{"shape":"path","x":0,"y":0,"d":"M 20 462 Q 80 440 150 462 T 290 462 T 430 462 T 570 462 T 710 462 T 850 462 T 990 462","stroke":4,"color":"accent"},{"shape":"path","x":0,"y":0,"d":"M 15 490 Q 90 470 160 490 T 310 490 T 460 490 T 610 490 T 760 490 T 910 490","stroke":2,"color":"dim"},{"shape":"rect","x":30,"y":332,"w":435,"h":28,"color":"dim"},{"shape":"rect","x":75,"y":356,"w":28,"h":99,"color":"dim"},{"shape":"rect","x":390,"y":356,"w":28,"h":99,"color":"dim"},{"shape":"path","x":0,"y":0,"d":"M 505 367 L 951 367 L 872 440 L 571 440 Z","color":"accent","fill":true},{"shape":"path","x":0,"y":0,"d":"M 570 355 L 609 251 L 850 251 L 892 355 Z","color":"dim","fill":true},{"shape":"line","x":739,"y":152,"w":0,"h":97,"color":"accent","stroke":5},{"shape":"path","x":0,"y":0,"d":"M 743 155 L 826 175 L 743 198 Z","color":"gold","fill":true},{"shape":"text","x":245,"y":120,"text":"本轮排队 14 人","color":"ink","size":40},{"shape":"text","x":730,"y":94,"text":"可坐 10 人","color":"gold","size":40},{"shape":"text","x":250,"y":540,"text":"留下 4 人","color":"coral","size":40,"start":0.58,"end":0.82},{"shape":"text","x":730,"y":540,"text":"登船 10 人","color":"accent","size":40,"start":0.58,"end":0.82},{"shape":"circle","x":70,"y":235,"r":17,"color":"coral"},{"shape":"circle","x":125,"y":235,"r":17,"color":"coral"},{"shape":"circle","x":180,"y":235,"r":17,"color":"gold","start":0.36,"end":0.71,"dx":454,"dy":45},{"shape":"circle","x":235,"y":235,"r":17,"color":"gold","start":0.305,"end":0.655,"dx":444,"dy":45},{"shape":"circle","x":290,"y":235,"r":17,"color":"gold","start":0.25,"end":0.6,"dx":434,"dy":45},{"shape":"circle","x":345,"y":235,"r":17,"color":"gold","start":0.195,"end":0.545,"dx":424,"dy":45},{"shape":"circle","x":400,"y":235,"r":17,"color":"gold","start":0.14,"end":0.49,"dx":414,"dy":45},{"shape":"circle","x":70,"y":291,"r":17,"color":"coral"},{"shape":"circle","x":125,"y":291,"r":17,"color":"coral"},{"shape":"circle","x":180,"y":291,"r":17,"color":"gold","start":0.36,"end":0.71,"dx":454,"dy":36},{"shape":"circle","x":235,"y":291,"r":17,"color":"gold","start":0.305,"end":0.655,"dx":444,"dy":36},{"shape":"circle","x":290,"y":291,"r":17,"color":"gold","start":0.25,"end":0.6,"dx":434,"dy":36},{"shape":"circle","x":345,"y":291,"r":17,"color":"gold","start":0.195,"end":0.545,"dx":424,"dy":36},{"shape":"circle","x":400,"y":291,"r":17,"color":"gold","start":0.14,"end":0.49,"dx":414,"dy":36}]},"voice":"先看站台。六个人已经在等，又来了八个人。船上只有十个座位，剩下四个人得再等一轮。","source":"回查　S01 Chapter01.md　行 1–2、行 4–4、行 8–8"},{"id":"p02","title":"余队怎样带入下一轮","level":"重点","core":"轮末余队等于本轮等待总人数减去实际登船人数。下轮从这支队伍继续算。","detail":["等候者少于座位时，全部登船，余队为零。","本轮没有用掉的座位随船离开，下一轮只带入未走的人。"],"trap":"不能直接用等待人数减去座位数，得到负的排队人数。","prompt":"如果只有 6 人等一艘 10 座船，下一轮能多坐 4 人吗？","caption":"人可以等到下一轮，空座位却会随船离开。","visual":{"kind":"flow","labels":["旧队加新到","按座登船","余队结转"]},"voice":"把新到的人加进旧队伍，再减掉实际登船的人。下一轮继承的是这支余队。空座位已经随船走了。","source":"回查　S01 Chapter01.md　行 4–4、行 6–6、行 8–8"},{"id":"p03","title":"队伍何时归零","level":"理解","core":"有积压时，每轮的座位比新到人数多几个，队伍就最多缩短几人。","detail":["东码头最初有 6 人，每轮到 8 人，船有 10 座。净消化能力是每轮 2 人。","依次算出三轮末的余队，分别为 4 人、2 人和 0 人。"],"trap":"从零开始的第四轮也只能留下零人。空座不让余队继续下降。","prompt":"东码头第三轮末还有几人在等？用三步说明。","caption":"每轮多出两个座位，六人的积压三轮清空。","visual":{"kind":"bars","labels":["开航前","第一轮末","第二轮末","第三轮末"],"values":[6,4,2,0],"unit":"人"},"voice":"每次多两个座位，就能把旧队伍缩短两人。看三次开船之后，六个人的积压刚好清空。","source":"回查　S01 Chapter01.md　行 8–8"}],"questions":[{"kind":"简答题","prompt":"概括一轮计算的顺序，并说明为什么排队人数不会为负。","answer":"先合并旧队和新到者，按等待总人数和座位数中的较小值确定实际登船人数。用等待总人数减去实际登船人数，结果最少为零。","criteria":["先合并两组人","实际登船人数有两个上限","用实际人数相减，说明下界"],"points":["p01","p02"],"source":"回查　S01 Chapter01.md　行 1–2、行 4–4、行 6–6"},{"kind":"论述题","prompt":"有人说，只要开船时还有人在等，这条线的积压就一定会变大。请用东码头的三轮数据评判。","answer":"判断积压趋势要比较连续几轮的余队。东码头原有 6 人，每轮来 8 人，船有 10 座。首轮共有 14 人，走 10 人还剩 4 人。随后两轮依次剩 2 人和 0 人。首轮开走后仍有人等，积压却已开始减少。这个结论以到达和座位条件保持给定数值为前提。","criteria":["区分单次存量与连续变化","给出三轮结果","用反例回应原判断并写出条件"],"points":["p01","p02","p03"],"source":"回查　S01 Chapter01.md　行 4–4、行 6–6、行 8–8"}]},{"order":2,"title":"空座位能不能留到晚高峰","focus":"同样的总座位数，换个开船时刻，等待就会改变。","time":{"lesson":{"fps":30,"frames":953,"cues":[{"start":0,"land":171,"end":329,"origin":"reading"},{"start":329,"land":482,"end":624,"origin":"reading"},{"start":624,"land":795,"end":953,"origin":"reading"}],"hits":[]},"ambient":{"fps":30,"frames":495,"cues":[{"start":0,"land":86,"end":165,"origin":"reading"},{"start":165,"land":251,"end":330,"origin":"reading"},{"start":330,"land":416,"end":495,"origin":"reading"}],"hits":[]}},"points":[{"id":"p04","title":"把班表放回时间轴","level":"重点","core":"两张班表可以提供相同的总座位数，却把座位安排在不同轮次。","detail":["两轮客流先到 12 人，再到 4 人。甲表每轮供 8 座，乙表先供 12 座再供 4 座。","初始没有余队。甲表首轮余 4 人，乙表首轮为零。两张表到第二轮末都已清空。"],"trap":"第二轮末的结果相同，无法据此推断第一轮没人等过。","prompt":"两表都有 16 个座位，为什么甲表会让 4 人多等一轮？","caption":"同样十六个座位，早一轮开来就能少等。","visual":{"kind":"contrast","labels":["甲表  8 + 8","乙表  12 + 4"],"notes":["首轮 4 人留下","首轮全部登船"]},"voice":"两张班表都有十六个座位。十二个人集中在第一轮到达时，甲表让四人再等一轮，乙表恰好接走所有人。","source":"回查　S02 Chapter02.md　行 1–2、行 4–4"},{"id":"p05","title":"等待也要累计","level":"重点","core":"把观察期内每轮末的余队相加，得到累计等待人轮。","detail":["同一个人如果跨了两轮还在等，会贡献两个人轮。","甲表的累计等待为 4 加 0，合计 4 人轮。乙表两轮均为零。"],"trap":"人轮记的是跨轮等待总量，不能把它直接当作不同旅客的人数。","prompt":"甲乙两表末轮都清空，怎样保留中间的等待信息？","caption":"把每轮末的队伍加起来，等待才有了记录。","visual":{"kind":"timeline","labels":["首轮余 4 人","次轮余 0 人","共 4 人轮"]},"voice":"如果只拍最后一张照片，你看不见已经发生的等待。把两轮的余队相加，就能留下这段记录。","source":"回查　S02 Chapter02.md　行 4–4、行 6–6"},{"id":"p06","title":"高峰换个时间会怎样","level":"理解","core":"调换两轮到达顺序，原来更合适的班表可能反而留下更多人。","detail":["先到 4 人再到 12 人，第一轮两张表都能清空队伍。","末轮甲表有 8 座，留下 4 人。乙表仅 4 座，留下 8 人。"],"trap":"说某张班表更优时，要注明使用的客流次序、初始队伍和评价指标。","prompt":"早高峰变成晚高峰时，甲乙两表的末轮余队各是多少？","caption":"高峰推迟，过早开走的空船帮不上忙。","visual":{"kind":"fork","labels":["先 4 后 12","甲剩 4 人","乙剩 8 人"]},"voice":"现在把到达顺序换一下。第一轮只有四个人，第二轮却来了十二人。这次甲表只留四人，乙表留下八人。","source":"回查　S02 Chapter02.md　行 1–2、行 4–4、行 8–8"}],"questions":[{"kind":"简答题","prompt":"为什么要同时记录末轮余队和累计等待人轮？","answer":"末轮余队显示观察结束时还剩多少人，累计等待反映期间每次跨轮等待。先到 12 人再到 4 人时，两表的末轮余队都是零，甲表仍产生 4 人轮等待。","criteria":["说出两项指标各自回答的问题","给出相同终点、不同过程的例子"],"points":["p04","p05"],"source":"回查　S02 Chapter02.md　行 1–2、行 4–4、行 6–6"},{"kind":"论述题","prompt":"如果只能看见两轮合计有 16 人到达，可以断言乙表总比甲表好吗？比较两个到达次序。","answer":"不能。初始为空时，先到 12 人再到 4 人，乙表的座位与客流相配，累计等待为零，甲表有 4 人轮。调换为先 4 后 12 时，首轮两表都没有积压，末轮甲剩 4 人，乙剩 8 人。总到达量和总座位数相同，时序改变就能使比较结果反转。","criteria":["说明初始条件","分别比较两个次序","解释空座不能跨轮保存"],"points":["p04","p05","p06"],"source":"回查　S02 Chapter02.md　行 1–2、行 4–4、行 6–6、行 8–8"}]},{"order":3,"title":"一张班表怎样接受检验","focus":"把总量拆回每座码头，再检验换一个客流高峰会怎样。","time":{"lesson":{"fps":30,"frames":960,"cues":[{"start":0,"land":157,"end":302,"origin":"reading"},{"start":302,"land":477,"end":638,"origin":"reading"},{"start":638,"land":805,"end":960,"origin":"reading"}],"hits":[]},"ambient":{"fps":30,"frames":495,"cues":[{"start":0,"land":86,"end":165,"origin":"reading"},{"start":165,"land":251,"end":330,"origin":"reading"},{"start":330,"land":416,"end":495,"origin":"reading"}],"hits":[]}},"points":[{"id":"p07","title":"两座码头要分开看","level":"理解","core":"把每一轮的记录拆到每座码头，才能知道等待集中在哪里。","detail":["每站分别记录到达、实际登船和轮末余队。","把每座码头的余队跨轮相加，再拿两站的等待量做比较。"],"trap":"相加太早会抹去站点差异。保留分站记录，才能复算总量。","prompt":"要判断哪座码头承担了更多等待，需要保留哪些记录？","caption":"同一张总账里，可能藏着一座码头的长队。","visual":{"kind":"network","labels":["分站记录","到达人数","登船人数","轮末余队"]},"voice":"我们把总账拆开。东站和西站各自记录到达、登船和轮末余队。这样才看得见等待集中在哪里。","source":"回查　S03 Chapter03.md　行 1–2、行 4–4"},{"id":"p08","title":"总量相同怎样选","level":"重点","core":"课堂规则规定，总等待相同时，优先选择两站中较大等待值更小的方案。","detail":["丙方案的两站分别等待 0 和 6 人轮，最大值为 6。","丁方案的两站分别为 3 和 3 人轮，最大值为 3。两者合计相同，按规则选丁。"],"trap":"先明确课堂给定的比较标准。换一个目标，选择可能改变。","prompt":"丙、丁总等待都是 6 人轮，为什么这次选择丁？","caption":"同样六人轮，最多的一站从六降到了三。","visual":{"kind":"bars","labels":["丙 · 东","丙 · 西","丁 · 东","丁 · 西"],"values":[0,6,3,3],"unit":"人轮"},"voice":"两站加在一起，都等了六人轮。看等待最多的那座码头，丙是六，丁是三。按照课堂这条规则，我们选丁。","source":"回查　S03 Chapter03.md　行 4–4、行 6–6"},{"id":"p09","title":"方案怎样经得起复查","level":"重点","core":"用同一组记录比较候选方案，再切换高峰次序检查结论是否稳定。","detail":["若比较结果随客流次序改变，就把适用条件写进建议。","试行后收集真实到达与余队，带回下一轮修订。"],"trap":"不同方案应先共用同一组输入。不能给偏爱的方案单独换一组较轻的客流。","prompt":"把试算、变换条件、试行和修订串成一个过程。","caption":"一张班表，从试算走到复查，再带着记录回来。","visual":{"kind":"cycle","labels":["同表试算","交换高峰","现场试行","记录修订"]},"voice":"先让不同方案面对相同的客流，再交换高峰的时间。等实际运行有了新记录，就把它带回下一次试算。","source":"回查　S03 Chapter03.md　行 1–2、行 8–8"}],"questions":[{"kind":"简答题","prompt":"说明课堂上比较丙、丁方案的两个步骤。","answer":"先看两站总等待，丙、丁均为 6 人轮。再比较各自等待更多的一站，丙为 6，丁为 3，按课堂规则选丁。","criteria":["说明总量相同","列出两个最大值并据此选择"],"points":["p07","p08"],"source":"回查　S03 Chapter03.md　行 4–4、行 6–6"},{"kind":"论述题","prompt":"为一张新班表写一份可以复查的试行建议，说明要保留的记录、比较办法和修订条件。","answer":"每轮保留东、西两站的到达、实际登船和余队，分别计算累计等待。候选班表先用相同输入试算。总等待相同时，按最大单站等待更小的规则选择。再交换高峰顺序复算，若优劣反转，写明各自适用的客流。试行后用实际到达与余队更新下一轮判断。","criteria":["列明分站分轮数据","解释一致输入和课堂比较规则","写明条件变化与复查方式","让实测结果进入下一轮"],"points":["p07","p08","p09"],"source":"回查　S03 Chapter03.md　行 1–2、行 4–4、行 6–6、行 8–8"}]}]}],"tracks":{}}</script>
+<script>/* Finals Studio • Canvas score, 1600 × 900. No clocks, fonts, images or scripts fetched. */
+(() => {
+  "use strict";
+  const PI = Math.PI,
+    TAU = 2 * PI;
+  const font = '"Aptos","Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(n, b));
+  const smooth = (x) => {
+    x = clamp(x);
+    return x * x * (3 - 2 * x);
+  };
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const two = (n) => String(n).padStart(2, "0");
+  const palettes = {
+    ambient: {
+      bg: "#061422",
+      bg2: "#082d3b",
+      ink: "#f1fbff",
+      dim: "#90b8c4",
+      accent: "#61f4d2",
+      gold: "#ffd58b",
+      coral: "#ff8b75",
+      pale: "#214655",
+      deep: "#061926",
+      white: "#ffffff",
+    },
+    lesson: {
+      bg: "#faf9f2",
+      bg2: "#e5f4ef",
+      ink: "#102f3b",
+      dim: "#526e77",
+      accent: "#027466",
+      gold: "#ad6319",
+      coral: "#c64929",
+      pale: "#bbd6d3",
+      deep: "#ffffff",
+      white: "#ffffff",
+    },
+  };
+  function splitLines(g, str, width) {
+    const lines = [];
+    let line = "";
+    for (const token of Array.from(str.replace(/\s+/g, " ").trim())) {
+      if (
+        line &&
+        g.measureText(line + token).width > width &&
+        !"，。：、；！？）”》.,?!".includes(token)
+      ) {
+        lines.push(line.trim());
+        line = "";
+      }
+      line += token;
+    }
+    if (line.trim()) lines.push(line.trim());
+    if (lines.length > 1 && Array.from(lines.at(-1)).length === 1 && lines.at(-2).length >= 4) {
+      const last = Array.from(lines.at(-2));
+      lines[lines.length - 1] = last.splice(-2).join("") + lines.at(-1);
+      lines[lines.length - 2] = last.join("");
+    }
+    return lines;
+  }
+  function draw(canvas, ch, mode, inputFrame) {
+    const g = canvas.getContext("2d", { alpha: false });
+    const dark = mode === "ambient",
+      c = palettes[mode],
+      tm = ch.time[mode];
+    const frame = clamp(Math.floor(inputFrame), 0, tm.frames - 1);
+    const i = tm.cues.findIndex((k) => frame < k.end);
+    const cue = tm.cues[i],
+      pt = ch.points[i],
+      v = pt.visual,
+      t = frame / tm.fps,
+      age = (frame - cue.start) / tm.fps;
+    const fraction = (frame - cue.start) / (cue.end - cue.start);
+    const settle =
+      frame < cue.land
+        ? 0.67 * clamp((frame - cue.start) / (cue.land - cue.start))
+        : 0.67 + 0.33 * clamp((frame - cue.land) / (cue.end - cue.land));
+    const arrival = Math.exp(-Math.max(0, frame - cue.land) / (tm.fps * 0.42)) * (frame >= cue.land);
+    const edge = i === 0 ? 1 : smooth(age / 0.46);
+    let bass = 0;
+    if (tm.hits.length) {
+      let a = 0,
+        b = tm.hits.length;
+      while (a < b) {
+        const m = (a + b) >> 1;
+        if (tm.hits[m][0] <= frame) a = m + 1;
+        else b = m;
+      }
+      if (a) bass = tm.hits[a - 1][1] * Math.exp(-(frame - tm.hits[a - 1][0]) / (tm.fps * 0.21));
+    } else bass = 0.22 + 0.13 * Math.cos(t * 3.2);
+    g.setTransform(canvas.width / 1600, 0, 0, canvas.height / 900, 0, 0);
+    g.globalAlpha = 1;
+    g.lineCap = "round";
+    g.lineJoin = "round";
+    function pass(op, fn) {
+      g.save();
+      g.globalAlpha *= clamp(op);
+      fn();
+      g.restore();
+    }
+    function line(x, y, X, Y, color, w = 2, op = 1) {
+      pass(op, () => {
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(X, Y);
+        g.strokeStyle = color;
+        g.lineWidth = w;
+        g.stroke();
+      });
+    }
+    function circle(x, y, r, color, w = 0, op = 1, start = 0, end = TAU) {
+      pass(op, () => {
+        g.beginPath();
+        g.arc(x, y, Math.max(0, r), start, end);
+        if (w) {
+          g.strokeStyle = color;
+          g.lineWidth = w;
+          g.stroke();
+        } else {
+          g.fillStyle = color;
+          g.fill();
+        }
+      });
+    }
+    function glow(x, y, r, color, op) {
+      pass(op, () => {
+        const h = g.createRadialGradient(x, y, 0, x, y, r);
+        h.addColorStop(0, color);
+        h.addColorStop(1, color + "00");
+        g.fillStyle = h;
+        g.fillRect(x - r, y - r, 2 * r, 2 * r);
+      });
+    }
+    function label(str, x, y, size, color, weight = 600, align = "center", maxWidth = 1450, op = 1) {
+      pass(op, () => {
+        g.textAlign = align;
+        g.textBaseline = "middle";
+        g.font = weight + " " + size + "px " + font;
+        g.fillStyle = color;
+        g.fillText(String(str), x, y, maxWidth);
+      });
+    }
+    function arrow(x, y, a, color, l = 16) {
+      for (const s of [-1, 1])
+        line(x, y, x - l * Math.cos(a + s * 0.53), y - l * Math.sin(a + s * 0.53), color, 3.3);
+    }
+    function badge(x, y, n, color, fill) {
+      glow(x, y, 76, color, 0.075 + fill * 0.12);
+      circle(x, y, 36, c.deep);
+      circle(x, y, 36, color, 2, 0.46 + 0.54 * fill);
+      circle(x, y, 43 + 4 * fill, color, 1.7, 0.2 + 0.15 * fill);
+      label(two(n), x, y, 28, color, 700);
+    }
+    function node(x, y, s, sz = 34, max = 230, color = c.ink) {
+      label(s, x, y, sz, color, 650, "center", max);
+    }
+    function paths() {
+      const bg = g.createLinearGradient(0, 0, 1580, 860);
+      bg.addColorStop(0, c.bg);
+      bg.addColorStop(1, c.bg2);
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 1600, 900);
+      glow(1140 + 40 * Math.sin(t * 0.3), 420, 620, c.accent, (dark ? 0.075 : 0.043) + bass * 0.022);
+      glow(1270, 65, 650, c.gold, dark ? 0.045 : 0.042);
+      pass(dark ? 0.15 : 0.1, () => {
+        for (let j = 0; j < 18; j++) {
+          g.beginPath();
+          g.moveTo(-30, 745 + j * 7);
+          g.bezierCurveTo(
+            270,
+            640 + j * 12 + 40 * Math.sin(0.35 * t + j * 0.085),
+            635,
+            1088 - j * 9,
+            1020,
+            759 + j * 10,
+          );
+          g.bezierCurveTo(
+            1290,
+            560 + j * 13 + 40 * Math.cos(t * 0.37),
+            1360,
+            918 - j * 7,
+            1630,
+            560 + j * 9,
+          );
+          g.strokeStyle = c.accent;
+          g.lineWidth = 0.9;
+          g.stroke();
+        }
+      });
+      for (let j = 1; j <= 76; j++) {
+        const x = 690 + ((j * 193.71 + t * ((j % 7) + 1)) % 880),
+          y = 136 + ((j * 61.417 + Math.cos(j + t * 0.27) * 11) % 585);
+        circle(
+          x,
+          y,
+          0.9 + (j % 3) * 0.31,
+          j % 4 ? c.dim : c.gold,
+          0,
+          0.14 + 0.13 * Math.sin(t * 0.84 + j),
+        );
+      }
+      const sweep = t * 0.09;
+      [257, 312].forEach((r, k) => {
+        circle(1110, 448, r, c.dim, 1, dark ? 0.135 : 0.145);
+        circle(1110, 448, r, c.accent, 1.35, 0.31, sweep + k * PI, sweep + k * PI + 0.29);
+        circle(
+          1110 + Math.cos(sweep + k * PI) * r,
+          448 + Math.sin(sweep + k * PI) * r,
+          3.4,
+          c.accent,
+          0,
+          0.64,
+        );
+      });
+      for (let k = 0; k < 60; k++) {
+        const a = (k * TAU) / 60,
+          x = Math.cos(a),
+          y = Math.sin(a),
+          r = k % 5 ? 318 : 325;
+        line(1110 + x * 315, 448 + y * 315, 1110 + x * r, 448 + y * r, c.dim, k % 5 ? 1 : 1.5, 0.26);
+      }
+    }
+    function flow(timeline) {
+      const n = v.labels.length,
+        start = 110,
+        span = 780 / (n - 1);
+      const py = (j) => (timeline ? 305 : 289 + 56 * Math.sin(j * PI * 0.84));
+      const phase = smooth((settle - 0.04) / 0.7);
+      v.labels.forEach((s, j) => {
+        const x = start + j * span,
+          y = py(j);
+        if (j < n - 1) {
+          const Y = py(j + 1),
+            next = x + span,
+            a = Math.atan2(Y - y, span);
+          line(x, y, next, Y, c.dim, 3, 0.53);
+          const done = clamp(phase * (n - 1) - j);
+          line(x, y, x + span * done, lerp(y, Y, done), c.accent, 5);
+          arrow(next - Math.cos(a) * 51, Y - Math.sin(a) * 51, a, c.accent, 16);
+        }
+      });
+      const k = phase * (n - 1),
+        j = Math.min(n - 2, Math.floor(k));
+      const xx = start + k * span,
+        yy = lerp(py(j), py(j + 1), k - j);
+      glow(xx, yy, 58, c.gold, 0.43);
+      circle(xx, yy, 9, c.gold);
+      v.labels.forEach((s, j) => {
+        const x = start + j * span,
+          y = py(j),
+          pulse = smooth((k - j + 0.35) * 2.8);
+        if (timeline) {
+          const h = j % 2 ? 1 : -1;
+          line(x, y, x, y + 92 * h, c.dim, 2, 0.8);
+          circle(x, y, 17, c.deep);
+          circle(x, y, 14, pulse > 0.5 ? c.gold : c.accent, 4);
+          node(x, y + 134 * h, s, 39, Math.min(262, span * 1.56));
+          label(two(j + 1), x, y - 59 * h, 25, c.dim, 600);
+        } else {
+          badge(x, y, j + 1, pulse > 0.5 ? c.accent : c.dim, pulse);
+          node(x, y + (j % 2 ? 100 : -100), s, 38, Math.min(254, span * 1.7));
+        }
+      });
+    }
+    function cycle() {
+      const n = v.labels.length,
+        r = 199,
+        h = 500,
+        k = 300;
+      for (let j = 0; j < n; j++) {
+        const a = -PI / 2 + (TAU * j) / n,
+          b = a + TAU / n;
+        circle(h, k, r, c.dim, 3, 0.53, a + 0.24, b - 0.24);
+        const mark = clamp((settle * n) / 0.81 - j);
+        if (mark > 0) circle(h, k, r, c.accent, 5, 0.94, a + 0.22, lerp(a + 0.22, b - 0.24, mark));
+        arrow(h + r * Math.cos(b - 0.24), k + r * Math.sin(b - 0.24), b - 0.24 + PI / 2, c.accent);
+        const x = h + Math.cos(a) * r,
+          y = k + Math.sin(a) * r;
+        badge(x, y, j + 1, mark > 0.2 ? c.accent : c.dim, mark);
+        const left = Math.cos(a) < -0.4,
+          right = Math.cos(a) > 0.4;
+        node(
+          x + (left ? -140 : right ? 140 : 0),
+          y + (left || right ? 0 : Math.sin(a) * 76),
+          v.labels[j],
+          34,
+          226,
+        );
+      }
+      const a = (TAU * settle) / 0.82 - PI / 2;
+      glow(h + Math.cos(a) * r, k + Math.sin(a) * r, 51, c.gold, 0.45);
+      circle(h + Math.cos(a) * r, k + Math.sin(a) * r, 8, c.gold);
+      circle(h, k, 79 + bass * 8, c.gold, 2, 0.5, 0, TAU * 0.81);
+      circle(h, k, 51, c.gold, 3, 0.9, PI * 0.9, PI * 2.44);
+      circle(h, k, 9, c.gold);
+    }
+    function network(fork) {
+      const labels = v.labels,
+        n = labels.length - 1,
+        ox = fork ? 184 : 500,
+        oy = 300;
+      for (let j = 0; j < n; j++) {
+        const a = -PI / 2 + (j * TAU) / n;
+        const x = fork ? 785 : ox + Math.cos(a) * 326,
+          y = fork ? 95 + (j * 410) / (n - 1) : oy + Math.sin(a) * 230;
+        const mid = fork ? 453 : (x + ox) * 0.5;
+        g.beginPath();
+        g.moveTo(ox, oy);
+        g.bezierCurveTo(mid, oy, mid, y, x, y);
+        g.lineWidth = 3;
+        g.strokeStyle = c.dim;
+        pass(0.54, () => g.stroke());
+        const u = clamp((settle * 1.18 - 0.09 * j) / 0.59);
+        const h = (a, b, c, d) =>
+          a * (1 - u) ** 3 + 3 * b * u * (1 - u) ** 2 + 3 * c * u * u * (1 - u) + d * u ** 3;
+        const X = h(ox, mid, mid, x),
+          Y = h(oy, oy, y, y);
+        glow(X, Y, 49, c.gold, 0.6);
+        circle(X, Y, 9, c.gold);
+        if (fork) {
+          line(x - 171, y, x - 145, y, c.accent, 2.8);
+          arrow(x - 145, y, 0, c.accent);
+        }
+        pass(0.76 + 0.24 * u, () => {
+          g.fillStyle = c.deep;
+          g.beginPath();
+          g.roundRect(x - 140, y - 45, 280, 90, 45);
+          g.fill();
+          g.lineWidth = 2.6;
+          g.strokeStyle = u > 0.7 ? c.accent : c.dim;
+          g.stroke();
+          node(x, y, labels[j + 1], 36, 239);
+        });
+      }
+      circle(ox, oy, 127 + bass * 6, c.accent, 2, 0.35);
+      circle(ox, oy, 106, c.deep);
+      circle(ox, oy, 106, c.accent, 2.5);
+      node(ox, oy, labels[0], 40, 186, c.accent);
+    }
+    function bars() {
+      const n = v.labels.length,
+        gap = Math.min(123, 463 / n),
+        maximum = Math.max(...v.values);
+      const x = 266,
+        extent = 496;
+      const base = 310 - (n - 1) * gap * 0.5;
+      for (let j = 0; j < 5; j++) {
+        const k = x + (j * extent) / 4;
+        line(k, base - 58, k, base + gap * (n - 1) + 58, c.dim, 1.5, j ? 0.26 : 0.78);
+      }
+      v.labels.forEach((s, j) => {
+        const y = base + gap * j,
+          length = (extent * v.values[j]) / maximum;
+        const pct = smooth((settle - 0.055 * j) / 0.48),
+          color = j % 2 ? c.gold : c.accent;
+        label(s, x - 30, y, 34, c.ink, 620, "right", 224);
+        line(x + 10, y, x + extent, y, c.dim, 17, 0.17);
+        if (length > 0) {
+          g.fillStyle = color;
+          g.beginPath();
+          g.roundRect(x, y - 16, length * pct, 32, 10);
+          g.fill();
+        }
+        circle(x + length * pct, y, 7, length > 0 ? c.deep : color);
+        label(v.values[j] + " " + v.unit, 806, y, 35, color, 700, "left", 180, 0.52 + 0.48 * pct);
+      });
+    }
+    function contrast() {
+      line(500, 95, 500, 520, c.dim, 2, 0.36);
+      v.labels.forEach((s, j) => {
+        const x = 251 + j * 498,
+          y = 231,
+          color = j ? c.gold : c.accent;
+        const u = smooth((settle - j * 0.14) / 0.55);
+        circle(x, y, 152, c.dim, 2, 0.28);
+        circle(x, y, 149, color, 6, 0.95, -PI / 2, -PI / 2 + u * TAU);
+        glow(x, y, 154, color, 0.1);
+        circle(x, y, 124, color, 1.2, 0.47);
+        node(x, y, s, 43, 229, color);
+        node(x, 449, v.notes[j], 37, 435);
+      });
+    }
+    function stage() {
+      for (const a of v.actors) {
+        const color = c[a.color || "accent"];
+        const start = a.start ?? 0,
+          end = a.end ?? 0.78;
+        const prog = clamp((settle - start) / (end - start));
+        const move = smooth(a.loop ? (1 - Math.cos(prog * TAU)) / 2 : prog);
+        const x = a.x + (a.dx || 0) * move,
+          y = a.y + (a.dy || 0) * move;
+        const alpha = a.dx || a.dy || a.start == null ? 1 : smooth(prog * 2);
+        pass(alpha * (a.opacity ?? 1), () => {
+          const w = a.w ?? 90,
+            h = a.h ?? 58,
+            r = a.r ?? 18,
+            sw = a.stroke ?? 3;
+          if (a.shape === "circle" || a.shape === "ring")
+            circle(x, y, r, color, a.shape === "ring" ? sw : 0);
+          else if (a.shape === "text")
+            label(a.text, x, y, a.size || 32, color, 650, "center", a.w || 650);
+          else if (a.shape === "rect") {
+            g.fillStyle = color;
+            g.fillRect(x, y, w, h);
+          } else if (a.shape === "path") {
+            g.translate(x, y);
+            const path = new Path2D(a.d);
+            if (a.fill) {
+              g.fillStyle = color;
+              g.fill(path);
+            } else {
+              g.strokeStyle = color;
+              g.lineWidth = sw;
+              g.stroke(path);
+            }
+          } else {
+            line(x, y, x + w, y + h, color, sw);
+            if (a.shape === "arrow") arrow(x + w, y + h, Math.atan2(h, w), color, 19);
+          }
+        });
+      }
+    }
+    paths();
+    // The semantic diagram and the text have separate fixed safe areas.
+    pass(0.35 + 0.65 * edge, () => {
+      g.translate(658 + 19 * (1 - edge), 173);
+      g.scale(0.904, 0.904);
+      const actions = {
+        bars,
+        cycle,
+        flow: () => flow(false),
+        timeline: () => flow(true),
+        network: () => network(false),
+        fork: () => network(true),
+        contrast,
+        stage,
+      };
+      actions[v.kind]();
+    });
+    if (arrival > 0.02) circle(1110, 448, 250 + 105 * (1 - arrival), c.accent, 1.8, 0.38 * arrival);
+    // Chapter and position.
+    for (let k = 0; k < 3; k++) {
+      const x = 91 + k * 10,
+        y = 76 - k * 5;
+      line(x, y + 18, x + 12, y - 5, k === 1 ? c.gold : c.accent, 4.5);
+    }
+    label("FINALS  STUDIO", 147, 80, 22, c.accent, 730, "left", 186);
+    line(354, 64, 354, 97, c.dim, 1.25, 0.56);
+    label(ch.title, 378, 80, 25, c.ink, 530, "left", 881);
+    label(two(i + 1), 1420, 80, 34, c.ink, 670, "right");
+    label("/  " + two(ch.points.length), 1442, 80, 24, c.dim, 520, "left", 81);
+    line(90, 124, 1510, 124, c.dim, 1.3, 0.27);
+    // Headlines and captions remain still while the mechanism plays.
+    pass(0.35 + 0.65 * edge, () => {
+      const x = 94,
+        move = (1 - edge) * 18;
+      label(
+        (dark ? "氛围版" : "章节版") + "     /     " + two(ch.order) + "." + two(i + 1),
+        x,
+        245 + move,
+        25,
+        c.accent,
+        650,
+        "left",
+      );
+      let fs = 63,
+        headline;
+      do {
+        g.font = "730 " + fs + "px " + font;
+        headline = splitLines(g, pt.title, 516);
+        if (headline.length <= 2 || fs <= 44) break;
+        fs -= 2;
+      } while (true);
+      const top = 319 + move,
+        step = fs * 1.26;
+      headline.forEach((s, k) => label(s, x, top + k * step, fs, c.ink, 730, "left", 538));
+      const rule = top + (headline.length - 1) * step + 68;
+      line(x, rule, x + 68 + 12 * bass, rule, c.gold, 4.6);
+      g.font = "500 35px " + font;
+      const copy = splitLines(g, pt.caption, 504);
+      copy.forEach((s, k) => label(s, x, rule + 63 + k * 54, 35, c.ink, 500, "left", 528, 0.97));
+    });
+    // Small chapter trace. Avoid an audio visualizer when no source was supplied.
+    const x0 = 94,
+      x1 = 1506,
+      w = x1 - x0;
+    for (let j = 0; j < tm.cues.length; j++) {
+      const part = tm.cues[j],
+        start = x0 + (w * part.start) / tm.frames,
+        end = x0 + (w * part.end) / tm.frames;
+      const gap = Math.min(7, (end - start) * 0.12);
+      line(start, 824, end - gap, 824, c.dim, 4, 0.27);
+      if (frame >= part.start)
+        line(
+          start,
+          824,
+          lerp(start, end - gap, clamp((frame - part.start + 1) / (part.end - part.start))),
+          824,
+          c.accent,
+          4,
+        );
+    }
+    if (!dark) {
+      const spoken = pt.voice || pt.core;
+      g.font = "500 26px " + font;
+      const chunks = splitLines(g, spoken, 1330);
+      label(
+        chunks[Math.min(Math.floor(fraction * chunks.length), chunks.length - 1)],
+        800,
+        766,
+        26,
+        c.dim,
+        500,
+        "center",
+        1390,
+      );
+    } else {
+      for (let j = 0; j < 17; j++) {
+        const y = 753,
+          h = (4 + Math.cos(j * 1.42 + t * 2.1) * 2.2) * (1 + bass * 2.1);
+        line(96 + j * 8, y - h, 96 + j * 8, y + h, c.accent, 3, 0.72);
+      }
+    }
+    return i;
+  }
+  window.FinalsMotion = Object.freeze({ draw });
+})();
+</script>
+<script>/* The player works on file://, with no service worker, server or remote requests. */
+(() => {
+  "use strict";
+  const el = (id) => document.getElementById(id);
+  const data = JSON.parse(el("course-data").textContent),
+    courses = data.courses;
+  const player = el("film"),
+    audio = new Audio(),
+    two = (n) => String(n).padStart(2, "0");
+  const clock = (s) => Math.floor(s / 60) + ":" + two(Math.floor(s % 60));
+  const icons = {
+    play: "M7 4 20 12 7 20Z",
+    pause: "M8 5V19M16 5V19",
+    prev: "M5 5V19M19 5 8 12 19 19Z",
+    next: "M19 5V19M5 5 16 12 5 19Z",
+    full: "M9 4H4V9M15 4H20V9M20 15V20H15M9 20H4V15",
+    volume: "M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18",
+    off: "M3 9H7L12 5V19L7 15H3ZM16 9 22 15M16 15 22 9",
+  };
+  function icon(id, key, name) {
+    const head = el(id);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    for (const [k, v] of Object.entries({
+      d: icons[key],
+      fill: key === "play" ? "currentColor" : "none",
+      stroke: "currentColor",
+      "stroke-width": key === "pause" ? 3 : 1.9,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    }))
+      path.setAttribute(k, v);
+    svg.append(path);
+    head.replaceChildren(svg);
+    head.title = name;
+    head.setAttribute("aria-label", name);
+  }
+  function add(parent, tag, txt, cls = "") {
+    const node = document.createElement(tag);
+    node.textContent = txt;
+    node.className = cls;
+    parent.append(node);
+    return node;
+  }
+  function button(parent, label, fn, cls = "") {
+    const b = add(parent, "button", label, cls);
+    b.onclick = fn;
+    return b;
+  }
+  function pressed(b, on) {
+    b.setAttribute("aria-pressed", String(on));
+  }
+  function link(parent, title, url) {
+    const a = add(parent, "a", title);
+    a.href = url;
+    return a;
+  }
+  const key = "finals-studio.v1." + data.uid;
+  let memo = { marks: {}, last: null };
+  try {
+    const old = JSON.parse(localStorage.getItem(key));
+    if (old && old.marks && typeof old.marks === "object") memo = old;
+  } catch (_) {}
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(memo));
+    } catch (_) {}
+  }
+  let ci = 0,
+    hi = 0,
+    mode = data.initial || "lesson",
+    course,
+    ch,
+    tm,
+    at = 0,
+    step = -1,
+    track = "",
+    issue = false;
+  let playing = false,
+    anchor = 0,
+    base = 0,
+    job = 0,
+    tab = "note",
+    pass = 0,
+    savedSecond = -1;
+  let pool = [],
+    qIndex = 0,
+    redo = false;
+  const starting = memo.last;
+  function noteIssue(s) {
+    el("issue").hidden = !s;
+    el("issue").textContent = s;
+  }
+  function remember() {
+    memo.last = { ci, hi, mode, at };
+    save();
+    el("resume").hidden = true;
+  }
+  function moveClock() {
+    base = at;
+    anchor = performance.now();
+  }
+  function stop(rememberIt = true) {
+    playing = false;
+    pass++;
+    audio.pause();
+    cancelAnimationFrame(job);
+    icon("play", "play", at >= tm.frames - 1 ? "重新播放" : "播放");
+    if (rememberIt) remember();
+  }
+  function volume() {
+    const left = (tm.frames - at) / tm.fps;
+    audio.volume =
+      mode === "ambient" ? Math.min(0.92, Math.max(0, left / 0.72), 0.65 + (at / tm.fps) * 2) : 1;
+  }
+  function tick(t) {
+    if (!playing) return;
+    let frame;
+    if (track && !issue) {
+      frame = Math.floor(audio.currentTime * tm.fps);
+      if (audio.ended) frame = tm.frames;
+    } else frame = Math.floor(base + ((t - anchor) / 1000) * tm.fps * Number(el("speed").value));
+    paint(Math.max(0, Math.min(frame, tm.frames - 1)));
+    if (track) volume();
+    if (Math.floor(at / tm.fps / 4) !== savedSecond) {
+      savedSecond = Math.floor(at / tm.fps / 4);
+      remember();
+    }
+    if (frame >= tm.frames - 1) {
+      stop();
+      return;
+    }
+    job = requestAnimationFrame(tick);
+  }
+  async function play() {
+    if (playing) {
+      stop();
+      return;
+    }
+    if (at >= tm.frames - 1) seek(0);
+    const token = ++pass;
+    playing = true;
+    icon("play", "pause", "暂停");
+    if (track && !issue) {
+      try {
+        audio.currentTime = at / tm.fps;
+        volume();
+        audio.playbackRate = Number(el("speed").value);
+        await audio.play();
+      } catch (_) {
+        if (token !== pass) return;
+        issue = true;
+        audio.pause();
+        noteIssue("此浏览器无法播放本地音轨，已切换为静音动画。可以尝试用系统浏览器打开。");
+      }
+    }
+    if (token !== pass || !playing) return;
+    moveClock();
+    job = requestAnimationFrame(tick);
+  }
+  function paint(frame) {
+    at = frame;
+    const current = FinalsMotion.draw(player, ch, mode, frame);
+    el("scrub").value = frame;
+    el("elapsed").textContent = clock((frame === tm.frames - 1 ? tm.frames : frame) / tm.fps);
+    if (step !== current) {
+      step = current;
+      const p = ch.points[step];
+      player.setAttribute("aria-label", p.title + "。" + p.caption);
+      el("shortLine").textContent = p.caption;
+      if (tab === "note") renderStudy();
+    }
+  }
+  function seek(frame) {
+    const f = Math.max(0, Math.min(Math.floor(frame), tm.frames - 1));
+    paint(f);
+    moveClock();
+    if (track && !issue) {
+      audio.currentTime = f / tm.fps;
+      volume();
+    }
+  }
+  function jump(index) {
+    if (index >= 0 && index < tm.cues.length) seek(tm.cues[index].start);
+    else if (index < 0) seek(0);
+    else if (hi + 1 < course.chapters.length) load(ci, hi + 1, mode);
+    else {
+      stop();
+      seek(tm.frames - 1);
+    }
+    remember();
+  }
+  function setTab(next) {
+    tab = next;
+    if (tab === "test" || tab === "outline") stop(false);
+    if (tab === "test") {
+      redo = false;
+      updatePool();
+    }
+    renderStudy();
+  }
+  function showNote(parent, p) {
+    add(parent, "p", p.core, "claim");
+    p.detail.forEach((s) => add(parent, "p", s));
+    add(parent, "p", "易错提醒　" + p.trap, "mistake");
+    add(parent, "p", p.source, "source");
+  }
+  function renderStudy() {
+    for (const id of ["note", "outline", "test"]) pressed(el(id), tab === id);
+    const body = el("body");
+    body.replaceChildren();
+    if (tab === "note") {
+      const p = ch.points[step];
+      add(body, "p", p.level + "　" + two(ch.order) + "." + two(step + 1), "cue");
+      add(body, "h2", p.title);
+      showNote(body, p);
+      const steps = add(body, "div", "", "flex");
+      steps.id = "steps";
+      ch.points.forEach((item, i) => {
+        const b = button(steps, two(i + 1) + "  " + item.title, () => {
+          jump(i);
+          el("watch").scrollIntoView({ block: "nearest" });
+        });
+        pressed(b, i === step);
+      });
+    } else if (tab === "outline") {
+      add(body, "p", ch.focus, "claim");
+      ch.points.forEach((p, i) => {
+        const detail = add(body, "details", "");
+        add(detail, "summary", two(i + 1) + "　" + p.title);
+        detail.open = i === step;
+        showNote(detail, p);
+        button(
+          detail,
+          "回看这一步",
+          () => {
+            setTab("note");
+            jump(i);
+            el("watch").scrollIntoView({ block: "nearest" });
+          },
+          "pill",
+        );
+      });
+    } else renderQuiz(body);
+    setScore();
+  }
+  function exercises() {
+    return [
+      ...ch.points.map((p, i) => ({
+        prompt: p.prompt,
+        answer: p.recall || [p.core, ...p.detail].join(" "),
+        kind: "回忆",
+        source: p.source,
+        point: i,
+      })),
+      ...ch.questions.map((q) => ({ ...q, point: ch.points.findIndex((p) => p.id === q.points[0]) })),
+    ].map((q, i) => ({ ...q, key: [ci, hi, i].join(".") }));
+  }
+  function setScore() {
+    const qs = exercises(),
+      n = qs.filter((q) => memo.marks[q.key] === "yes").length;
+    el("score").textContent = "已掌握 " + n + " / " + qs.length;
+  }
+  function updatePool() {
+    pool = exercises().filter((q) => !redo || memo.marks[q.key] === "again");
+    qIndex = 0;
+  }
+  function renderQuiz(body) {
+    const box = add(body, "section", "");
+    box.id = "quiz";
+    const nav = add(box, "div", "", "flex between");
+    const n = exercises().filter((q) => memo.marks[q.key] === "again").length;
+    add(nav, "span", pool.length ? qIndex + 1 + " / " + pool.length : "本章已清空待练题目", "cue");
+    button(
+      nav,
+      redo ? "看全部" : "只看再练  " + n,
+      () => {
+        redo = !redo;
+        updatePool();
+        renderStudy();
+      },
+      "pill",
+    );
+    if (!pool.length) return;
+    const q = pool[qIndex],
+      selected = new Set();
+    add(box, "p", q.kind + (q.kind === "回忆" ? "" : "　自编练习"), "source");
+    add(box, "p", q.prompt, "claim");
+    const buttons = [];
+    if (q.choices) {
+      const opts = add(box, "div", "", "options");
+      q.choices.forEach((s, i) => {
+        const letter = String.fromCharCode(65 + i);
+        const b = button(opts, letter + ".  " + s, () => {
+          if (selected.has(letter)) selected.delete(letter);
+          else {
+            if (q.correct.length === 1) selected.clear();
+            selected.add(letter);
+          }
+          buttons.forEach((t, j) => pressed(t, selected.has(String.fromCharCode(65 + j))));
+        });
+        pressed(b, false);
+        buttons.push(b);
+      });
+    }
+    const reveal = button(
+      box,
+      "核对答案",
+      () => {
+        answer.hidden = false;
+        reveal.hidden = true;
+        if (q.choices) {
+          buttons.forEach((b) => (b.disabled = true));
+          const ok = q.correct.length === selected.size && q.correct.every((x) => selected.has(x));
+          result.textContent =
+            (selected.size ? (ok ? "答对了。" : "再看一遍。") : "") +
+            "正确选项　" +
+            q.correct.join("、");
+        }
+      },
+      "primary",
+    );
+    const answer = add(box, "div", "", "response");
+    answer.hidden = true;
+    const result = add(answer, "h3", "参考答案");
+    add(answer, "p", q.answer);
+    (q.criteria || []).forEach((s, i) => add(answer, "p", i + 1 + ". " + s, "muted"));
+    add(answer, "p", q.source, "source");
+    const marks = add(answer, "div", "", "flex");
+    const mark = (v) => {
+      memo.marks[q.key] = v;
+      save();
+      if (redo && v === "yes") {
+        pool.splice(qIndex, 1);
+        if (qIndex >= pool.length) qIndex = 0;
+      } else qIndex = (qIndex + 1) % pool.length;
+      renderStudy();
+    };
+    button(marks, "已掌握", () => mark("yes"), "primary");
+    button(marks, "再练", () => mark("again"), "pill");
+    button(marks, "回看动画", () => {
+      setTab("note");
+      jump(Math.max(0, q.point));
+      el("watch").scrollIntoView({ block: "nearest" });
+    });
+    const foot = add(box, "div", "", "flex");
+    button(foot, "上一题", () => {
+      qIndex = (qIndex + pool.length - 1) % pool.length;
+      renderStudy();
+    });
+    button(foot, "下一题", () => {
+      qIndex = (qIndex + 1) % pool.length;
+      renderStudy();
+    });
+    button(foot, "随机一题", () => {
+      qIndex = (qIndex + 1 + Math.floor(Math.random() * Math.max(1, pool.length - 1))) % pool.length;
+      renderStudy();
+    });
+  }
+  function directory() {
+    const list = el("chapters");
+    list.replaceChildren();
+    const query = el("search").value.trim().toLocaleLowerCase();
+    const matched = (x) =>
+      String(x || "")
+        .toLocaleLowerCase()
+        .includes(query);
+    let n = 0;
+    courses.forEach((c, k) => {
+      if (!query && k !== ci) return;
+      c.chapters.forEach((h, j) => {
+        const pi = h.points.findIndex((p) =>
+          [p.title, p.core, p.trap, p.prompt, p.caption, ...p.detail].some(matched),
+        );
+        const qi = h.questions.findIndex((q) =>
+          [q.prompt, q.answer, ...q.criteria, ...(q.choices || [])].some(matched),
+        );
+        if (query && pi < 0 && qi < 0 && ![h.title, h.focus, c.title].some(matched)) return;
+        n++;
+        const b = button(
+          list,
+          "",
+          () => {
+            load(k, j, mode);
+            if (query && pi >= 0) jump(pi);
+            else if (query && qi >= 0) {
+              setTab("test");
+              qIndex = ch.points.length + qi;
+              renderStudy();
+              el("study").scrollIntoView({ block: "nearest" });
+              return;
+            }
+            el("watch").scrollIntoView({ block: "nearest" });
+          },
+          "entry",
+        );
+        b.setAttribute("aria-current", String(k === ci && j === hi));
+        const t = h.time[mode];
+        add(
+          b,
+          "span",
+          (query && courses.length > 1 ? c.title + "   " : "") +
+            two(h.order) +
+            "    /    " +
+            clock(t.frames / t.fps) +
+            "   ·   " +
+            h.points.length +
+            " 节",
+          "eyebrow",
+        );
+        add(b, "span", h.title, "chapName");
+        add(
+          b,
+          "span",
+          query && pi >= 0
+            ? "命中　" + h.points[pi].title
+            : query && qi >= 0
+              ? "命中　" + h.questions[qi].kind
+              : h.points.map((p) => p.title).join("　"),
+          "tags",
+        );
+      });
+    });
+    el("count").textContent = n + " 章";
+    if (!n) add(list, "p", "没有匹配的章节，试试更短的词。", "muted");
+  }
+  function load(courseIndex, chapterIndex, edition, frame = 0) {
+    if (tm) stop(false);
+    ci = courseIndex;
+    hi = chapterIndex;
+    mode = edition;
+    course = courses[ci];
+    ch = course.chapters[hi];
+    tm = ch.time[mode];
+    track = tm.track || "";
+    issue = false;
+    noteIssue("");
+    audio.pause();
+    audio.removeAttribute("src");
+    if (track) audio.src = "data:audio/mpeg;base64," + data.tracks[track];
+    audio.preload = "auto";
+    audio.load();
+    el("mute").hidden = !track;
+    el("soundNote").textContent = track
+      ? mode === "ambient"
+        ? "配乐卡点"
+        : "配有旁白"
+      : mode === "ambient"
+        ? "无声氛围版"
+        : "字幕讲解";
+    el("pick").value = String(ci);
+    el("title").textContent = course.title;
+    el("summary").textContent =
+      course.chapters.length +
+      " 章　" +
+      course.chapters.reduce((s, h) => s + h.points.length, 0) +
+      " 个要点　" +
+      course.policy;
+    el("current").textContent = two(ch.order) + "　" + ch.title;
+    el("movie").hidden = !tm.movie;
+    if (tm.movie) el("movie").href = tm.movie;
+    el("scope").textContent = course.policy + "。" + course.note;
+    el("limitations").textContent = course.issues.join("　");
+    el("resources").replaceChildren();
+    el("resources").hidden = !course.books?.length;
+    for (const doc of course.books || []) link(el("resources"), doc.title, doc.file);
+    el("editions").hidden = !!data.fixed;
+    el("total").textContent = " / " + clock(tm.frames / tm.fps);
+    el("scrub").max = tm.frames - 1;
+    pressed(el("lesson"), mode === "lesson");
+    pressed(el("ambient"), mode === "ambient");
+    step = -1;
+    tab = "note";
+    savedSecond = -1;
+    directory();
+    paint(Math.min(frame, tm.frames - 1));
+    icon("play", "play", "播放");
+  }
+  function switchMode(to) {
+    if (mode === to) return;
+    const pos = step;
+    load(ci, hi, to);
+    jump(pos);
+  }
+  async function fullscreen() {
+    const t = el("theatre");
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+      return;
+    }
+    if (t.classList.contains("expanded")) {
+      t.classList.remove("expanded");
+      return;
+    }
+    try {
+      await t.requestFullscreen();
+    } catch (_) {
+      t.classList.add("expanded");
+    }
+  }
+  icon("prev", "prev", "上一知识点");
+  icon("next", "next", "下一知识点");
+  icon("mute", "volume", "静音");
+  icon("full", "full", "全屏");
+  el("pick").hidden = courses.length === 1;
+  courses.forEach((c, k) => {
+    add(el("pick"), "option", c.title).value = k;
+  });
+  el("pick").onchange = () => {
+    el("search").value = "";
+    load(Number(el("pick").value), 0, mode);
+  };
+  el("play").onclick = player.onclick = play;
+  el("prev").onclick = () => jump(step - 1);
+  el("next").onclick = () => jump(step + 1);
+  el("full").onclick = fullscreen;
+  el("mute").onclick = () => {
+    audio.muted = !audio.muted;
+    icon("mute", audio.muted ? "off" : "volume", audio.muted ? "开启声音" : "静音");
+  };
+  el("speed").onchange = () => {
+    moveClock();
+    audio.playbackRate = Number(el("speed").value);
+  };
+  el("scrub").oninput = () => {
+    seek(Number(el("scrub").value));
+    remember();
+  };
+  el("search").oninput = directory;
+  el("tips").onclick = () => {
+    stop(false);
+    el("help").showModal();
+  };
+  el("moveNav").onclick = () => el("nav").scrollIntoView({ block: "start" });
+  for (const id of ["note", "outline", "test"]) el(id).onclick = () => setTab(id);
+  for (const id of ["lesson", "ambient"]) el(id).onclick = () => switchMode(id);
+  el("revision").textContent = "Finals Studio  /  " + data.version;
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") el("theatre").classList.remove("expanded");
+    if (
+      e.ctrlKey ||
+      e.altKey ||
+      e.metaKey ||
+      el("help").open ||
+      ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "SUMMARY", "A"].includes(e.target.tagName)
+    )
+      return;
+    if (e.key === " ") {
+      e.preventDefault();
+      play();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      jump(step - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      jump(step + 1);
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && playing) stop();
+  });
+  load(0, 0, mode);
+  if (
+    starting &&
+    courses[starting.ci]?.chapters[starting.hi]?.time[starting.mode] &&
+    Number.isInteger(starting.at) &&
+    starting.at >= 0
+  ) {
+    el("resume").hidden = false;
+    el("resume").onclick = () => {
+      load(starting.ci, starting.hi, starting.mode, starting.at);
+      el("resume").hidden = true;
+    };
+  }
+})();
+</script>
+</body></html>
